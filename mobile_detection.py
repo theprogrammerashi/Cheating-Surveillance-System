@@ -1,7 +1,7 @@
 import cv2
 from ultralytics import YOLO
 
-# Use the standard nano model (it downloads automatically)
+
 model = YOLO("yolov8n.pt")
 
 def process_mobile_detection(frame):
@@ -13,7 +13,7 @@ def process_mobile_detection(frame):
             conf = float(box.conf[0])
             cls = int(box.cls[0])
 
-            # Class 67 is 'cell phone' in COCO dataset
+            
             if cls == 67 and conf > 0.5:  
                 x1, y1, x2, y2 = map(int, box.xyxy[0])
                 label = f"Mobile ({conf:.2f})"
